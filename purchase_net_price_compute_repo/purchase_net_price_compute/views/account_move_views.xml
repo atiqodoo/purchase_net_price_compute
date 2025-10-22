@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend account move line to show custom pricing fields in bills -->
+    <record id="view_account_move_line_form_custom_pricing" model="ir.ui.view">
+        <field name="name">account.move.line.form.custom.pricing</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_form"/>
+        <field name="arch" type="xml">
+            <!-- Add custom pricing information group -->
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="use_custom_pricing" invisible="1"/>
+                <group string="Custom Vendor Pricing" invisible="use_custom_pricing == False">
+                    <group>
+                        <field name="net_price" readonly="1" string="Net Price (Landed)"/>
+                        <field name="applied_discount" readonly="1" string="Applied Discount %"/>
+                    </group>
+                    <group>
+                        <field name="applied_freight" readonly="1" string="Applied Freight %"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
